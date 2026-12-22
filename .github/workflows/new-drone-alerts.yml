@@ -1,7 +1,7 @@
 # Pushes an ntfy alert whenever the detector hears a drone after 30 minutes of
 # silence from it. Runs from this public repo because Actions minutes are free
-# here. Needs two repository secrets: NTFY_TOPIC and CLICKHOUSE_PASSWORD (the
-# app's read-and-append uav_app user).
+# here. The ntfy topic is public on purpose. Needs one repository secret,
+# CLICKHOUSE_PASSWORD (the app's read-and-append uav_app user).
 name: New drone alerts
 on:
   schedule:
@@ -26,4 +26,4 @@ jobs:
           CLICKHOUSE_URL: https://vkh9x2v4k4.us-east1.gcp.clickhouse.cloud
           CLICKHOUSE_USER: uav_app
           CLICKHOUSE_PASSWORD: ${{ secrets.CLICKHOUSE_PASSWORD }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOPIC: uav-alerts-lwvl0l88f47mh0cx
