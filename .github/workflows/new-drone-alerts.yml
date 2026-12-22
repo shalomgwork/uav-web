@@ -1,0 +1,29 @@
+# Pushes an ntfy alert whenever the detector hears a drone after 30 minutes of
+# silence from it. Runs from this public repo because Actions minutes are free
+# here. Needs two repository secrets: NTFY_TOPIC and CLICKHOUSE_PASSWORD (the
+# app's read-and-append uav_app user).
+name: New drone alerts
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: new-drone-alerts
+  cancel-in-progress: false
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Check for new drones
+        run: python3 .github/scripts/new_drone_alerts.py
+        env:
+          CLICKHOUSE_URL: https://vkh9x2v4k4.us-east1.gcp.clickhouse.cloud
+          CLICKHOUSE_USER: uav_app
+          CLICKHOUSE_PASSWORD: ${{ secrets.CLICKHOUSE_PASSWORD }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
